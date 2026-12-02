@@ -2,13 +2,15 @@ import logging
 
 # 1. 配置日志
 logging.basicConfig(
-    level=logging.INFO,
-    filename="app.log",
-    filemode="a",
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8"
+    level=logging.DEBUG,
+    # filename="app.log",
+    # filemode="a",
+    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
+    # encoding="utf-8"
 )
 
+#创建日志记录器Logger
+logger = logging.getLogger(__name__)
 
 # 2. 模拟程序启动
 def start_program():
@@ -35,11 +37,16 @@ def check_score(score):
 
 # 5. 程序入口
 if __name__ == "__main__":
+    logging.debug("这是调试信息")
+    logger.info("这是正常运行信息")
+    logging.warning("这是警告信息")
+    logging.error("这是错误信息")
+    logging.critical("这是严重错误")
+    # start_program()
+    #
+    # add_student("Tom")
+    #
+    # check_score(120)
+    #
+    # check_score(90)
 
-    start_program()
-
-    add_student("Tom")
-
-    check_score(120)
-
-    check_score(90)

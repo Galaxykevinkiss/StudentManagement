@@ -57,5 +57,5 @@ def get_score(score):
 
 # Day26 Git分支测试
 def git_branch_test():
-    return "这是dev分支的测试"
+    return "这是dev分支的新版本"
 

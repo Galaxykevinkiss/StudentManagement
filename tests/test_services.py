@@ -91,9 +91,6 @@ def test_create_student():
         mock_insert.assert_called_once_with(
             "Tom", 20, 90
         )
-    mock_insert.assert_called_once_with(
-        "Tom", 20, 90
-    )
 
 
 def test_delete_student():

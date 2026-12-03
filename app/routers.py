@@ -4,7 +4,6 @@ from app.responses import success_response
 from app.schemas import (
     Student,
     StudentUpdate,
-    StudentResponse,
     StudentListResponse,
     StudentDetailResponse
 )
@@ -13,7 +12,7 @@ from app.schemas import (
 router = APIRouter()
 
 
-# 1. 查询
+# 1. 查询所有学生
 @router.get(
     "/students",
     tags=["学生查询"],
@@ -25,7 +24,7 @@ def get_students():
     students = svc.get_all_students()
     return success_response(data=students)
 
-# 查询所有学生的平均成绩
+# 2. 查询所有学生的平均成绩
 @router.get("/students/average-score",
     tags=["学生查询"],
     summary="查询所有学生的平均成绩",
@@ -34,7 +33,7 @@ def get_average_score():
     result = svc.get_average_score()
     return success_response(data={"average_score": result})
 
-# 查询 TOP 成绩的学生
+# 3. 查询 TOP 成绩的学生
 @router.get("/students/top",
     tags=["学生查询"],
     summary="查询top成绩的学生",
@@ -43,7 +42,7 @@ def get_top_students(top_number: int = Query(gt=0, le=100)):
     students = svc.get_top_students(top_number)
     return success_response(data=students)
 
-#查询大于指定成绩的学生
+# 4. 查询大于指定成绩的学生
 @router.get("/students/score",
     tags=["学生查询"],
     summary="查询大于指定成绩的学生",
@@ -52,7 +51,7 @@ def get_score(score: float = Query(ge=0, le=100)):
     students = svc.get_score(score)
     return success_response(data=students)
 
-# 根据 ID 查询学生
+# 5. 根据 ID 查询学生
 @router.get(
     "/students/{student_id}",
     tags=["学生查询"],
@@ -69,7 +68,7 @@ def get_student(student_id: int):
     return success_response(student)
 
 
-# 3. 新增学生
+# 6. 新增学生
 @router.post(
     "/students",
     status_code=201,
@@ -97,7 +96,7 @@ def create_student(student: Student):
     )
 
 
-# 4. 完整修改学生信息
+# 7. 完整修改学生信息
 @router.put(
     "/students/{student_id}",
     tags=["学生管理"],
@@ -121,7 +120,7 @@ def update_student(student_id: int, student: Student):
     )
 
 
-# 5. 删除学生
+# 8. 删除学生
 @router.delete(
     "/students/{student_id}",
     tags=["学生管理"],
@@ -140,7 +139,7 @@ def delete_student(student_id: int):
     )
 
 
-# 6. 局部修改学生信息
+# 9. 局部修改学生信息
 @router.patch(
     "/students/{student_id}",
     tags=["学生管理"],

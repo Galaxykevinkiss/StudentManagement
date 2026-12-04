@@ -156,6 +156,21 @@ def get_score(score):
         rows = cursor.fetchall()
         return [dict(row) for row in rows]
 
+
+# 学生信息模糊查询
+def get_by_keywords(keywords):
+    with get_db() as conn:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT *
+            FROM students
+            WHERE name LIKE ?
+        """
+        cursor.execute(sql, (f"%{keywords}%",))
+        rows = cursor.fetchall()
+        return [dict(row) for row in rows]
+
 # 单独运行 database.py 时初始化数据库
 if __name__ == "__main__":
     with get_db() as conn:

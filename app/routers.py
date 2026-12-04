@@ -52,6 +52,16 @@ def get_score(score: float = Query(ge=0, le=100)):
     students = svc.get_score(score)
     return success_response(data=students)
 
+@router.get(
+    "/students/search",
+    tags=["学生查询"],
+    summary="学生姓名模糊查询",
+    description="查询姓名中包含关键词的学生"
+)
+def get_by_keywords(keywords: str = Query(min_length=1)):
+    students = svc.get_by_keywords(keywords)
+    return success_response(data=students)
+
 # 根据 ID 查询学生
 @router.get(
     "/students/{student_id}",

@@ -217,3 +217,26 @@ def test_patch_student_no_valid_fields():
     )
 
     assert result is False
+
+
+@pytest.mark.parametrize(
+    "keyword, expected_status",
+    [
+        ("Tom", 200), #正常查询
+        ("To",200), #部分匹配
+        ("",422) #空关键字
+    ]
+)
+def test_get_by_keywords(keyword, expected_status):
+    response = client.get(
+        "/students/search",
+        params={"keywords": keyword}
+    )
+    assert response.status_code == expected_status
+    if expected_status == 200:
+        data = response.json()
+        assert data["code"] == 200
+        assert isinstance(data["data"], list)
+
+        for student in data["data"]:
+            assert keyword.lower() in student["name"].lower()

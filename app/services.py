@@ -55,6 +55,10 @@ def get_score(score):
     return db.get_score(score)
 
 
+# 学生信息模糊查询
+def get_by_keywords(keywords):
+    return db.get_by_keywords(keywords)
+
 # Day26 Git分支测试
 def git_branch_test():
     return "这是dev分支的新版本"

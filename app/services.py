@@ -59,7 +59,5 @@ def get_score(score):
 def get_by_keywords(keywords):
     return db.get_by_keywords(keywords)
 
-# Day26 Git分支测试
-def git_branch_test():
-    return "这是dev分支的新版本"
+
 

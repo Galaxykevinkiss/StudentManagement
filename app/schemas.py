@@ -9,9 +9,9 @@ class Student(BaseModel):
 
 # 修改学生时的数据校验模型
 class StudentUpdate(BaseModel):
-    name: str = Field(default=None, min_length=1, max_length=20)
-    age: int = Field(default=None, gt=0, le=120)
-    score: float = Field(default=None, ge=0, le=100)
+    name: str| None = Field(default=None, min_length=1, max_length=20)
+    age: int| None  = Field(default=None, gt=0, le=120)
+    score: float| None  = Field(default=None, ge=0, le=100)
 
 class StudentResponse(BaseModel):
     id: int

@@ -68,7 +68,12 @@ def get_by_keywords(keywords: str = Query(min_length=1)):
     tags=["学生查询"],
     summary="根据 ID 查询学生",
     description="根据学生 ID 查询指定学生的详细信息。如果学生不存在，返回 404 错误。",
-    response_model=StudentDetailResponse
+    response_model=StudentDetailResponse,
+    responses={
+        404: {
+            "description": "Student not found"
+        }
+    }
 )
 def get_student(student_id: int):
     student = svc.get_student(student_id)
@@ -112,7 +117,12 @@ def create_student(student: Student):
     "/students/{student_id}",
     tags=["学生管理"],
     summary="完整修改学生信息",
-    description="根据学生 ID 完整更新学生的姓名、年龄和成绩，所有字段均为必填项。"
+    description="根据学生 ID 完整更新学生的姓名、年龄和成绩，所有字段均为必填项。",
+    responses={
+        404: {
+            "description": "Student not found"
+        }
+    }
 )
 def update_student(student_id: int, student: Student):
     updated_student = svc.update_student(
@@ -136,7 +146,12 @@ def update_student(student_id: int, student: Student):
     "/students/{student_id}",
     tags=["学生管理"],
     summary="删除学生",
-    description="根据学生 ID 删除指定学生记录。如果学生不存在，返回 404 错误。"
+    description="根据学生 ID 删除指定学生记录。如果学生不存在，返回 404 错误。",
+    responses={
+        404: {
+            "description": "Student not found"
+        }
+    }
 )
 def delete_student(student_id: int):
     success = svc.delete_student(student_id)
@@ -155,7 +170,12 @@ def delete_student(student_id: int):
     "/students/{student_id}",
     tags=["学生管理"],
     summary="局部修改学生信息",
-    description="根据学生 ID 修改指定字段，只需要提交需要修改的信息，不需要提供全部字段。"
+    description="根据学生 ID 修改指定字段，只需要提交需要修改的信息，不需要提供全部字段。",
+    responses={
+        404: {
+            "description": "Student not found"
+        }
+    }
 )
 def patch_student(student_id: int, student: StudentUpdate):
     update_data = student.model_dump(exclude_unset=True)

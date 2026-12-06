@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from app.api_main import app
 import pytest
+from unittest.mock import patch
 
 client = TestClient(app)
 
@@ -305,4 +306,22 @@ def test_patch_student_not_found():
     data = response.json()
     assert data["code"] == 404
     assert data["message"] == "Student not found"
+    assert data["data"] is None
+
+# 测试 500 全局异常处理
+
+# 测试 500 全局异常处理
+def test_500_error():
+    with patch(
+        "app.routers.svc.get_all_students",
+        side_effect=Exception("模拟服务器异常")
+    ):
+        with TestClient(app, raise_server_exceptions=False) as test_client:
+            response = test_client.get("/students")
+
+    assert response.status_code == 500
+
+    data = response.json()
+    assert data["code"] == 500
+    assert data["message"] == "Internal Server Error"
     assert data["data"] is None

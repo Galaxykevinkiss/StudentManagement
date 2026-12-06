@@ -163,6 +163,29 @@ def test_create_student_age_validation(age, expected_status):
 
     assert response.status_code == expected_status
 
+# 测试新增学生信息时判断score字段是否合法
+@pytest.mark.parametrize(
+    "score, expected_status",
+    [
+        (0, 201),
+        (100, 201),
+        (-1, 422),
+        (101, 422),
+        ("hello", 422),
+    ]
+)
+def test_create_student_score_validation(score, expected_status):
+    response = client.post(
+        "/students",
+        json={
+            "name": "TestStudent",
+            "age": 25,
+            "score": score
+        }
+    )
+
+    assert response.status_code == expected_status
+
 
 #测试修改学生信息
 def test_update_student():
@@ -307,8 +330,6 @@ def test_patch_student_not_found():
     assert data["code"] == 404
     assert data["message"] == "Student not found"
     assert data["data"] is None
-
-# 测试 500 全局异常处理
 
 # 测试 500 全局异常处理
 def test_500_error():

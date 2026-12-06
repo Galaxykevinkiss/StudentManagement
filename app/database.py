@@ -2,11 +2,12 @@ import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
 import logging
-
+from app.config import settings
 
 logger = logging.getLogger(__name__)
-# 获取当前项目目录下的 student.db
-DB_PATH = Path(__file__).resolve().parent.parent / "student.db"
+
+# 从统一配置中获取数据库路径
+DB_PATH = Path(settings.db_path)
 
 # 1. 创建数据库连接
 def get_connection():

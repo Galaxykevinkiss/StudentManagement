@@ -1,14 +1,17 @@
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
+from contextlib import asynccontextmanager
+import logging
+
 from app import database as db
 from app.routers import router
-import logging
 from app.logger import setup_logging
-from contextlib import asynccontextmanager
+from app.config import settings
+
+
 setup_logging()
 logger = logging.getLogger(__name__)
-
 # 创建 FastAPI 应用
 
 
@@ -18,9 +21,9 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="学生管理系统 API",
-    description="基于 FastAPI 和 SQLite 的学生信息管理系统",
-    version="1.0.0",
+    title=settings.app_name,
+    description=settings.app_description,
+    version=settings.app_version,
     lifespan=lifespan
 )
 app.include_router(router)

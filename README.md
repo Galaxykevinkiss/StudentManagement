@@ -13,6 +13,8 @@
 - 统一 API 响应格式
 - 日志记录与异常处理
 - 使用 Pytest 进行自动化测试
+- 使用 Pydantic Settings 进行统一配置管理
+- 支持通过环境变量和 `.env` 文件管理项目配置
 
 ## Technologies
 
@@ -20,6 +22,7 @@
 - FastAPI
 - SQLite
 - Pydantic
+- Pydantic Settings
 - Pytest
 - Git / GitHub
 
@@ -29,6 +32,7 @@
 StudentManagement/
 ├── app/
 │   ├── api_main.py
+│   ├── config.py
 │   ├── database.py
 │   ├── logger.py
 │   ├── responses.py
@@ -43,17 +47,101 @@ StudentManagement/
 │   └── test_database.py
 ├── exercises/
 ├── logs/
+├── .env.example
 ├── .gitignore
+├── requirements.txt
 ├── main.py
 ├── manager.py
 └── README.md
 ```
 
+说明：
+
+- `config.py`：统一管理项目配置
+- `database.py`：负责 SQLite 数据库操作
+- `logger.py`：负责日志初始化和管理
+- `api_main.py`：创建 FastAPI 应用并管理生命周期及异常处理
+- `tests/`：存放自动化测试代码
+- `.env.example`：环境变量配置模板
+- `.env`：本地实际配置文件，不提交到 GitHub
+
 ## Installation
 
+### 1. 克隆项目
+
 ```bash
-pip install fastapi uvicorn pytest pytest-cov
+git clone <your-repository-url>
+cd StudentManagement
 ```
+
+### 2. 创建虚拟环境
+
+```bash
+python -m venv .venv
+```
+
+激活虚拟环境：
+
+Windows PowerShell：
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+安装测试依赖：
+
+```bash
+pip install pytest pytest-cov
+```
+
+### 4. 配置环境变量
+
+复制 `.env.example` 文件，并重命名为 `.env`。
+
+Windows PowerShell：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+根据实际运行环境修改 `.env` 中的配置。
+
+配置示例：
+
+```env
+APP_NAME=学生管理系统 API
+APP_DESCRIPTION=基于 FastAPI 和 SQLite 的学生信息管理系统
+APP_VERSION=1.0.0
+
+DB_PATH=student.db
+
+LOG_LEVEL=INFO
+LOG_PATH=logs/app.log
+```
+
+注意：
+
+- `.env` 用于保存本地实际配置。
+- `.env.example` 用于提供配置模板。
+- `.env` 已加入 `.gitignore`，不会提交到 GitHub。
+- 系统环境变量的优先级高于 `.env` 文件。
+
+### 5. 环境变量说明
+
+| 配置项 | 说明 | 默认值 |
+|---|---|---|
+| APP_NAME | FastAPI 应用名称 | 学生管理系统 API |
+| APP_DESCRIPTION | 应用描述 | 基于 FastAPI 和 SQLite 的学生信息管理系统 |
+| APP_VERSION | 应用版本 | 1.0.0 |
+| DB_PATH | 数据库文件路径 | student.db |
+| LOG_LEVEL | 日志级别 | INFO |
+| LOG_PATH | 日志文件路径 | logs/app.log |
 
 ## Run
 
@@ -69,6 +157,8 @@ uvicorn app.api_main:app --reload
 - Swagger 文档：http://127.0.0.1:8000/docs
 
 ## Run Tests
+
+运行全部测试：
 
 ```bash
 python -m pytest -v

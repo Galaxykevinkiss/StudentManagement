@@ -2,18 +2,21 @@
 import logging
 from pathlib import Path
 from logging.handlers import RotatingFileHandler
-
+from app.config import settings
 
 def setup_logging():
     # 1. 获取项目根目录
     BASE_DIR = Path(__file__).resolve().parent.parent
 
-    # 2. 创建 logs 文件夹
-    LOG_DIR = BASE_DIR / "logs"
-    LOG_DIR.mkdir(exist_ok=True)
+    # 2. 从统一配置中获取日志路径
+    LOG_FILE = Path(settings.log_path)
 
-    # 3. 日志文件路径
-    LOG_FILE = LOG_DIR / "app.log"
+    # 如果是相对路径，则以项目根目录为基准
+    if not LOG_FILE.is_absolute():
+        LOG_FILE = BASE_DIR / LOG_FILE
+
+    # 3. 创建日志文件所在目录
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     # 4. 定义日志格式
     formatter = logging.Formatter(
@@ -35,7 +38,9 @@ def setup_logging():
 
     # 7. 获取项目 Logger
     app_logger = logging.getLogger("app")
-    app_logger.setLevel(logging.INFO)
+    app_logger.setLevel(
+        getattr(logging, settings.log_level.upper(), logging.INFO)
+    )
 
     # 8. 防止重复添加处理器
     if not app_logger.handlers:

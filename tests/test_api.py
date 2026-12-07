@@ -332,7 +332,13 @@ def test_patch_student_not_found():
     assert data["data"] is None
 
 # 测试 500 全局异常处理
-def test_500_error():
+def test_500_error(monkeypatch):
+    # 关闭 debug
+    monkeypatch.setattr(app, "debug", False)
+
+    # 清除旧的中间件栈，让它根据新的 debug 值重新创建
+    monkeypatch.setattr(app, "middleware_stack", None)
+
     with patch(
         "app.routers.svc.get_all_students",
         side_effect=Exception("模拟服务器异常")

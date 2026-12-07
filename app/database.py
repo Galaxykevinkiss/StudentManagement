@@ -6,38 +6,43 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-# 从统一配置中获取数据库路径
-DB_PATH = Path(settings.db_path)
+# 获取项目根目录
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# 获取数据库路径
+DB_PATH = Path(settings.database_path)
+
+# 如果是相对路径，则以项目根目录为基准
+if not DB_PATH.is_absolute():
+    DB_PATH = BASE_DIR / DB_PATH
 
 # 1. 创建数据库连接
 def get_connection():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
-
 # 2. 初始化数据库和数据表
 def init_db():
-    conn = get_connection()
-    cursor = conn.cursor()
+    with get_db() as conn:
+        cursor = conn.cursor()
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS students (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        age INTEGER,
-        score REAL
-    )
-    """)
-
-    conn.commit()
-    conn.close()
-
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            age INTEGER,
+            score REAL
+        )
+        """)
+# 获取数据库连接并管理数据库操作
 @contextmanager
 def get_db():
     conn = get_connection()
     try:
-        yield conn
+        yield conn     #暂时把连接交出去，等外部代码执行完，再继续执行后面的代码
         conn.commit()
     except Exception:
         conn.rollback()

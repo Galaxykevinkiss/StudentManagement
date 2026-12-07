@@ -24,7 +24,8 @@ app = FastAPI(
     title=settings.app_name,
     description=settings.app_description,
     version=settings.app_version,
-    lifespan=lifespan
+    lifespan=lifespan,
+    debug=settings.app_env == "development"
 )
 app.include_router(router)
 #全局异常处理，主要负责兜底处理未被处理的普通异常

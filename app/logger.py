@@ -38,9 +38,10 @@ def setup_logging():
 
     # 7. 获取项目 Logger
     app_logger = logging.getLogger("app")
-    app_logger.setLevel(
-        getattr(logging, settings.log_level.upper(), logging.INFO)
-    )
+    if settings.app_env == "development":
+        app_logger.setLevel(logging.DEBUG)
+    else:
+        app_logger.setLevel(logging.INFO)
 
     # 8. 防止重复添加处理器
     if not app_logger.handlers:
@@ -49,3 +50,4 @@ def setup_logging():
 
     # 9. 禁止继续向 root Logger 传递
     app_logger.propagate = False
+

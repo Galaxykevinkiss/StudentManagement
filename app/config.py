@@ -9,7 +9,9 @@ class Settings(BaseSettings):
     app_description: str = "基于 FastAPI 和 SQLite 的学生信息管理系统"
     app_version: str = "1.0.0"
 
-    db_path: str = "student.db"
+    app_env: str = "development"
+
+    db_path: str = "data/dev_student.db"
 
     log_level: str = "INFO"
     log_path: str = "logs/app.log"
@@ -19,6 +21,12 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+
+    @property
+    def database_path(self):
+        if self.app_env == "production":
+            return "data/prod_student.db"
+        return self.db_path
 
 
 settings = Settings()
